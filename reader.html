@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eBook Reader — GWA Bible College</title>
+<meta name="theme-color" content="#0B1F3A" />
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-96.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .reader-shell{display:flex; min-height:100vh}
+  .toc-panel{width:260px; flex-shrink:0; background:var(--navy-950); color:#fff; padding:18px; position:sticky; top:0; height:100vh; overflow-y:auto;}
+  .toc-panel a{display:block; padding:8px 10px; border-radius:8px; color:#C6CEDF; text-decoration:none; font-size:.85rem; margin-bottom:2px;}
+  .toc-panel a:hover, .toc-panel a.active{background:rgba(232,200,116,.12); color:#fff}
+  .reader-main{flex:1; min-width:0;}
+  .reader-toolbar{position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid rgba(11,31,58,.08); padding:12px 20px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  body.dark .reader-toolbar{background:var(--navy-800); border-color:rgba(232,200,116,.15)}
+  .reader-content{max-width:720px; margin:0 auto; padding:40px 24px 100px;}
+  .reader-content h2{font-family:var(--font-display)}
+  .reader-content p{line-height:var(--reader-line-height, 1.8); font-size:var(--reader-font-size, 18px); margin-bottom:1.1em;}
+  mark.hl{background:rgba(232,200,116,.55); border-radius:3px; padding:0 2px;}
+  @media (max-width:900px){ .toc-panel{position:fixed; left:-280px; z-index:60; transition:left .25s;} .toc-panel.open{left:0} }
+</style>
+</head>
+<body>
+<div class="reader-shell">
+  <aside class="toc-panel" id="tocPanel">
+    <div class="row between" style="margin-bottom:14px;">
+      <strong style="font-size:.85rem;">Table of Contents</strong>
+      <button class="btn btn-ghost btn-sm" id="closeToc" style="color:#fff;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="tocList"></div>
+  </aside>
+  <main class="reader-main">
+    <div class="reader-toolbar">
+      <button class="btn btn-ghost btn-sm" id="tocBtn"><i class="fa-solid fa-list"></i></button>
+      <a href="student.html#library" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> Library</a>
+      <div style="flex:1; min-width:120px; font-weight:700;" id="bookTitle"></div>
+      <input class="input" id="searchInput" placeholder="Search…" style="width:150px;" />
+      <select class="input" id="langSelect" style="width:130px;">
+        <option value="en">English</option><option value="yo">Yorùbá</option><option value="fr">Français</option>
+        <option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option>
+        <option value="zh">中文</option><option value="de">Deutsch</option><option value="it">Italiano</option>
+        <option value="ru">Русский</option><option value="hi">हिन्दी</option><option value="sw">Kiswahili</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" id="fontMinus"><i class="fa-solid fa-minus"></i></button>
+      <button class="btn btn-ghost btn-sm" id="fontPlus"><i class="fa-solid fa-plus"></i></button>
+      <button class="btn btn-ghost btn-sm" id="lineSpacing"><i class="fa-solid fa-align-left"></i></button>
+      <button class="btn btn-ghost btn-sm" id="bookmarkBtn"><i class="fa-regular fa-bookmark"></i></button>
+      <button class="btn btn-ghost btn-sm" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+    </div>
+    <div class="reader-content" id="bookContent"></div>
+  </main>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+<script type="module" src="reader.js"></script>
+</body>
+</html>
